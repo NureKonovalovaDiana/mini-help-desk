@@ -1,0 +1,9 @@
+FR,User Story,Acceptance Criteria,API,Slice,Test Scenarios,Status
+FR-01,US-01,AC-01-01;AC-01-02;AC-01-03,POST /tickets,A,T01;T02;T13,Planned
+FR-02,US-02,AC-02-01;AC-02-02;AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Planned
+FR-03,US-03,AC-03-01;AC-03-02,PATCH /tickets/{id},B,T07;T14,Planned
+FR-04,US-04,AC-04-01;AC-04-02;AC-04-03,PATCH /tickets/{id},B,T08,Planned
+FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Planned
+FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Planned
+FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Planned
+FR-08,US-08,TBD,TBD,Future,TBD,Deferred
