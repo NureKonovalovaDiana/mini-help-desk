@@ -55,6 +55,16 @@ def init_db(db_path=DEFAULT_DB_PATH):
                 FOREIGN KEY (requester_id) REFERENCES users(id),
                 FOREIGN KEY (assignee_id) REFERENCES users(id)
             );
+
+            CREATE TABLE IF NOT EXISTS comments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticket_id INTEGER NOT NULL,
+                author_id INTEGER NOT NULL,
+                text TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (ticket_id) REFERENCES tickets(id),
+                FOREIGN KEY (author_id) REFERENCES users(id)
+            );
         """)
 
         connection.executemany(

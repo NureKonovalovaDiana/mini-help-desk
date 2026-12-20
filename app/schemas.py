@@ -72,3 +72,21 @@ class TicketStatusUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Status
+
+
+class CommentCreate(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    author_id: int = Field(gt=0)
+    text: str = Field(min_length=1, max_length=1000)
+
+
+class CommentResponse(BaseModel):
+    id: int
+    ticket_id: int
+    author_id: int
+    text: str
+    created_at: str

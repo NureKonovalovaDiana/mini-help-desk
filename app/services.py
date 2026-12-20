@@ -204,3 +204,69 @@ def update_ticket_status(db_path, ticket_id, payload):
         )
 
         return ticket
+
+
+def create_comment(db_path, ticket_id, payload):
+    with get_connection(db_path) as connection:
+        ticket = connection.execute(
+            "SELECT id FROM tickets WHERE id = ?",
+            (ticket_id,),
+        ).fetchone()
+
+        if ticket is None:
+            raise TicketNotFoundError("Ticket not found")
+
+        author = connection.execute(
+            "SELECT id FROM users WHERE id = ?",
+            (payload.author_id,),
+        ).fetchone()
+
+        if author is None:
+            raise InvalidUserError("Author not found")
+
+        cursor = connection.execute(
+            """
+            INSERT INTO comments (
+                ticket_id,
+                author_id,
+                text,
+                created_at
+            )
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                ticket_id,
+                payload.author_id,
+                payload.text,
+                utc_now(),
+            ),
+        )
+
+        row = connection.execute(
+            "SELECT * FROM comments WHERE id = ?",
+            (cursor.lastrowid,),
+        ).fetchone()
+
+        return dict(row)
+
+
+def list_comments(db_path, ticket_id):
+    with get_connection(db_path) as connection:
+        ticket = connection.execute(
+            "SELECT id FROM tickets WHERE id = ?",
+            (ticket_id,),
+        ).fetchone()
+
+        if ticket is None:
+            raise TicketNotFoundError("Ticket not found")
+
+        rows = connection.execute(
+            """
+            SELECT * FROM comments
+            WHERE ticket_id = ?
+            ORDER BY id
+            """,
+            (ticket_id,),
+        ).fetchall()
+
+        return [dict(row) for row in rows]

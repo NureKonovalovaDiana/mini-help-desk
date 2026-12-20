@@ -2,6 +2,8 @@ from fastapi import APIRouter, HTTPException, Request
 
 from app import services
 from app.schemas import (
+    CommentCreate,
+    CommentResponse,
     TicketCreate,
     TicketResponse,
     TicketStatusUpdate,
@@ -133,5 +135,59 @@ def update_ticket_status(
     except services.InvalidTransitionError as error:
         raise HTTPException(
             status_code=409,
+            detail=str(error),
+        ) from error
+
+
+@router.post(
+    "/tickets/{ticket_id}/comments",
+    response_model=CommentResponse,
+    status_code=201,
+    responses={
+        404: {"description": "Ticket not found"},
+    },
+)
+def create_comment(
+    ticket_id: int,
+    payload: CommentCreate,
+    request: Request,
+):
+    try:
+        return services.create_comment(
+            request.app.state.db_path,
+            ticket_id,
+            payload,
+        )
+    except services.TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+    except services.InvalidUserError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error),
+        ) from error
+
+
+@router.get(
+    "/tickets/{ticket_id}/comments",
+    response_model=list[CommentResponse],
+    responses={
+        404: {"description": "Ticket not found"},
+    },
+)
+def list_comments(
+    ticket_id: int,
+    request: Request,
+):
+    try:
+        return services.list_comments(
+            request.app.state.db_path,
+            ticket_id,
+        )
+    except services.TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
             detail=str(error),
         ) from error
