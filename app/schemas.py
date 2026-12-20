@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Category = Literal["software", "hardware", "service", "other"]
 Priority = Literal["low", "medium", "high"]
@@ -38,3 +38,37 @@ class TicketResponse(BaseModel):
     assignee_id: int | None
     created_at: str
     updated_at: str
+
+
+class TicketUpdate(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    title: str | None = Field(
+        default=None, min_length=3, max_length=120
+    )
+    description: str | None = Field(
+        default=None, max_length=2000
+    )
+    category: Category | None = None
+    priority: Priority | None = None
+    assignee_id: int | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def validate_update(self):
+        if not self.model_fields_set:
+            raise ValueError("Update must not be empty")
+
+        for field in self.model_fields_set:
+            if field != "assignee_id" and getattr(self, field) is None:
+                raise ValueError(f"{field} must not be null")
+
+        return self
+
+
+class TicketStatusUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Status

@@ -1,18 +1,36 @@
 from fastapi import APIRouter, HTTPException, Request
 
 from app import services
-from app.schemas import TicketCreate, TicketResponse, UserResponse
+from app.schemas import (
+    TicketCreate,
+    TicketResponse,
+    TicketStatusUpdate,
+    TicketUpdate,
+    UserResponse,
+)
 
 router = APIRouter()
 
 
-@router.get("/users", response_model=list[UserResponse])
+@router.get(
+    "/users",
+    response_model=list[UserResponse],
+)
 def list_users(request: Request):
-    return services.list_users(request.app.state.db_path)
+    return services.list_users(
+        request.app.state.db_path
+    )
 
 
-@router.post("/tickets", response_model=TicketResponse, status_code=201)
-def create_ticket(payload: TicketCreate, request: Request):
+@router.post(
+    "/tickets",
+    response_model=TicketResponse,
+    status_code=201,
+)
+def create_ticket(
+    payload: TicketCreate,
+    request: Request,
+):
     try:
         return services.create_ticket(
             request.app.state.db_path,
@@ -25,17 +43,27 @@ def create_ticket(payload: TicketCreate, request: Request):
         ) from error
 
 
-@router.get("/tickets", response_model=list[TicketResponse])
+@router.get(
+    "/tickets",
+    response_model=list[TicketResponse],
+)
 def list_tickets(request: Request):
-    return services.list_tickets(request.app.state.db_path)
+    return services.list_tickets(
+        request.app.state.db_path
+    )
 
 
 @router.get(
     "/tickets/{ticket_id}",
     response_model=TicketResponse,
-    responses={404: {"description": "Ticket not found"}},
+    responses={
+        404: {"description": "Ticket not found"},
+    },
 )
-def get_ticket(ticket_id: int, request: Request):
+def get_ticket(
+    ticket_id: int,
+    request: Request,
+):
     try:
         return services.get_ticket(
             request.app.state.db_path,
@@ -44,5 +72,66 @@ def get_ticket(ticket_id: int, request: Request):
     except services.TicketNotFoundError as error:
         raise HTTPException(
             status_code=404,
+            detail=str(error),
+        ) from error
+
+
+@router.patch(
+    "/tickets/{ticket_id}",
+    response_model=TicketResponse,
+    responses={
+        404: {"description": "Ticket not found"},
+    },
+)
+def update_ticket(
+    ticket_id: int,
+    payload: TicketUpdate,
+    request: Request,
+):
+    try:
+        return services.update_ticket(
+            request.app.state.db_path,
+            ticket_id,
+            payload,
+        )
+    except services.TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+    except services.InvalidUserError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error),
+        ) from error
+
+
+@router.patch(
+    "/tickets/{ticket_id}/status",
+    response_model=TicketResponse,
+    responses={
+        404: {"description": "Ticket not found"},
+        409: {"description": "Forbidden status transition"},
+    },
+)
+def update_ticket_status(
+    ticket_id: int,
+    payload: TicketStatusUpdate,
+    request: Request,
+):
+    try:
+        return services.update_ticket_status(
+            request.app.state.db_path,
+            ticket_id,
+            payload,
+        )
+    except services.TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+    except services.InvalidTransitionError as error:
+        raise HTTPException(
+            status_code=409,
             detail=str(error),
         ) from error
