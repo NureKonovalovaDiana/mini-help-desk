@@ -4,6 +4,8 @@ from app import services
 from app.schemas import (
     CommentCreate,
     CommentResponse,
+    Priority,
+    Status,
     TicketCreate,
     TicketResponse,
     TicketStatusUpdate,
@@ -49,9 +51,15 @@ def create_ticket(
     "/tickets",
     response_model=list[TicketResponse],
 )
-def list_tickets(request: Request):
+def list_tickets(
+    request: Request,
+    status: Status | None = None,
+    priority: Priority | None = None,
+):
     return services.list_tickets(
-        request.app.state.db_path
+        request.app.state.db_path,
+        status=status,
+        priority=priority,
     )
 
 

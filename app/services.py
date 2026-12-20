@@ -85,13 +85,18 @@ def create_ticket(db_path, payload):
         return dict(row)
 
 
-def list_tickets(db_path):
+def list_tickets(db_path, status=None, priority=None):
     with get_connection(db_path) as connection:
         rows = connection.execute(
             "SELECT * FROM tickets ORDER BY id"
         ).fetchall()
 
-        return [dict(row) for row in rows]
+        return [
+            dict(row)
+            for row in rows
+            if matches_status(row, status)
+            and matches_priority(row, priority)
+        ]
 
 
 def get_ticket(db_path, ticket_id):
@@ -270,3 +275,14 @@ def list_comments(db_path, ticket_id):
         ).fetchall()
 
         return [dict(row) for row in rows]
+
+
+def matches_status(ticket, value):
+    if value is None:
+        return True
+
+    return ticket["status"] == value
+
+
+def matches_priority(ticket, value):
+    return value is None or ticket["priority"] == value
