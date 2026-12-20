@@ -7,4 +7,3 @@ FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Impl
 FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Implemented,test_t11_create_and_list_comments;test_t12_missing_and_closed_ticket_comments
 FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Implemented,test_t04_filter_by_status;test_t05_filter_by_priority;test_t06_combined_filters
 FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A
-
