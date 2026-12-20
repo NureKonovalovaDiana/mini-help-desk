@@ -30,7 +30,11 @@ def list_tickets(request: Request):
     return services.list_tickets(request.app.state.db_path)
 
 
-@router.get("/tickets/{ticket_id}", response_model=TicketResponse)
+@router.get(
+    "/tickets/{ticket_id}",
+    response_model=TicketResponse,
+    responses={404: {"description": "Ticket not found"}},
+)
 def get_ticket(ticket_id: int, request: Request):
     try:
         return services.get_ticket(
