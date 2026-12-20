@@ -1,9 +1,10 @@
-FR,User Story,Acceptance Criteria,API,Slice,Test Scenarios,Status
-FR-01,US-01,AC-01-01;AC-01-02;AC-01-03,POST /tickets,A,T01;T02;T13,Planned
-FR-02,US-02,AC-02-01;AC-02-02;AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Planned
-FR-03,US-03,AC-03-01;AC-03-02,PATCH /tickets/{id},B,T07;T14,Planned
-FR-04,US-04,AC-04-01;AC-04-02;AC-04-03,PATCH /tickets/{id},B,T08,Planned
-FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Planned
-FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Planned
-FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Planned
-FR-08,US-08,TBD,TBD,Future,TBD,Deferred
+FR,User Story,Acceptance Criteria,API,Slice,Test Scenarios,Status,Implemented Tests
+FR-01,US-01,AC-01-01;AC-01-02;AC-01-03,POST /tickets,A,T01;T02;T13,Implemented,test_t01_create_ticket;test_t02_title_validation;test_t13_database_persistence
+FR-02,US-02,AC-02-01;AC-02-02;AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Implemented,test_t03_list_and_get_ticket
+FR-03,US-03,AC-03-01;AC-03-02,PATCH /tickets/{id},B,T07;T14,Implemented,test_t07_partial_update;test_t14_invalid_patch
+FR-04,US-04,AC-04-01;AC-04-02;AC-04-03,PATCH /tickets/{id},B,T08,Implemented,test_t08_assign_and_unassign
+FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Implemented,test_t09_allowed_status_transitions;test_t10_forbidden_status_transition
+FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Implemented,test_t11_create_and_list_comments;test_t12_missing_and_closed_ticket_comments
+FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Implemented,test_t04_filter_by_status;test_t05_filter_by_priority;test_t06_combined_filters
+FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A
+
