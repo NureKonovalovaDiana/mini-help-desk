@@ -33,6 +33,28 @@ def init_db(db_path=DEFAULT_DB_PATH):
                 role TEXT NOT NULL
                     CHECK (role IN ('requester', 'specialist'))
             );
+
+            CREATE TABLE IF NOT EXISTS tickets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '',
+                category TEXT NOT NULL DEFAULT 'other'
+                    CHECK (category IN (
+                        'software', 'hardware', 'service', 'other'
+                    )),
+                priority TEXT NOT NULL DEFAULT 'medium'
+                    CHECK (priority IN ('low', 'medium', 'high')),
+                status TEXT NOT NULL DEFAULT 'OPEN'
+                    CHECK (status IN (
+                        'OPEN', 'IN_PROGRESS', 'CLOSED'
+                    )),
+                requester_id INTEGER NOT NULL,
+                assignee_id INTEGER,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                FOREIGN KEY (requester_id) REFERENCES users(id),
+                FOREIGN KEY (assignee_id) REFERENCES users(id)
+            );
         """)
 
         connection.executemany(

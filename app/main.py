@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.database import DEFAULT_DB_PATH, init_db
+from app.routes import router
 
 
 def create_app(db_path=DEFAULT_DB_PATH):
@@ -17,6 +18,8 @@ def create_app(db_path=DEFAULT_DB_PATH):
     @application.get("/health")
     def health():
         return {"status": "ok"}
+
+    application.include_router(router)
 
     return application
 
