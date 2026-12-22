@@ -1,0 +1,29 @@
+﻿=== LR3-E12: T1 Freeze ===
+Date: 2026-12-22 21:58:34
+Branch: lr3/baseline
+R0 commit: a7f742949b5ad78bf3971cd5862791fbc8251f45
+T0 source commit: a7f742949b5ad78bf3971cd5862791fbc8251f45
+T0 tests tree: 2842f062c3fd5555a4fed4812dac7a901df15baa
+T1 source commit: 869ae6f412c0b29cc3cd4306a610d5b78bf45d81
+T1 tests tree: a6f6caaf37e6c74ed2918c440e8aaaa251a7f4ad
+Direct parent is R0: True
+
+=== Commit changes ===
+A	tests/test_lr3_contract.py
+A	tests/test_lr3_student.py
+
+=== Frozen test files ===
+100644 blob 0fcab1a6a516f8ec0de0169e04e94e00ee482018	tests/conftest.py
+100644 blob 5b57aad1955cdd37b69b1a5493639c26ed602095	tests/test_comments.py
+100644 blob b3625870880ce97c0e48b7cdd59ad052a7392b44	tests/test_filters.py
+100644 blob f4d3e2dd2caaadf7f802eb829bc7a0a58a974014	tests/test_lr3_contract.py
+100644 blob bd53820fc3ff995c40051bb8f159663f91899dd0	tests/test_lr3_student.py
+100644 blob 6b6c403319d874d66900dfda39632e4ee3840a4c	tests/test_persistence.py
+100644 blob 39ae6e9e6cd138aade7b69b4eb1840618cab2646	tests/test_tickets.py
+
+=== EOL verification ===
+REV-P2-05: CLOSED - VERIFIED
+Evidence: logs/t1-hash-verification.txt
+
+=== Working tree status ===
+?? reports/

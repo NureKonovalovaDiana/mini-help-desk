@@ -1,0 +1,7 @@
+﻿run_id,mutation,suite,executed,passed,failed,errors,skipped,exit_code,detection,detecting_test,fr_id,ac_id,hypothesis,hypothesis_confirmed,validity
+RUN-01,M1,T0,21,20,1,0,0,1,DETECTED,tests.test_tickets::test_t10_forbidden_status_transition,FR-05,AC-05-02,DETECTED,YES,VALID
+RUN-02,M1,T1,43,42,1,0,0,1,DETECTED,tests.test_tickets::test_t10_forbidden_status_transition,FR-05,AC-05-02,DETECTED,YES,VALID
+RUN-03,M2,T0,21,21,0,0,0,0,NOT DETECTED,,FR-03; FR-04,AC-03-02; AC-04-03,NOT DETECTED,YES,VALID
+RUN-04,M2,T1,43,42,1,0,0,1,DETECTED,tests.test_lr3_contract::test_ai_t01_patch_atomicity_invalid_assignee,FR-03; FR-04,AC-03-02; AC-04-03,DETECTED,YES,VALID
+RUN-05,M3,T0,21,21,0,0,0,0,NOT DETECTED,,FR-01; FR-02,AC-01-01; AC-02-02,NOT DETECTED,YES,VALID
+RUN-06,M3,T1,43,42,1,0,0,1,DETECTED,tests.test_lr3_contract::test_ai_t02_unique_ids_and_exact_titles,FR-01; FR-02,AC-01-01; AC-02-02,DETECTED,YES,VALID

@@ -1,0 +1,13 @@
+diff --git a/app/services.py b/app/services.py
+index 05b0097..bc2cdf4 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -18,7 +18,7 @@ class InvalidTransitionError(Exception):
+ ALLOWED_TRANSITIONS = {
+     "OPEN": {"OPEN", "IN_PROGRESS"},
+     "IN_PROGRESS": {"IN_PROGRESS", "CLOSED"},
+-    "CLOSED": {"CLOSED"},
++    "CLOSED": {"CLOSED", "OPEN"},
+ }
+ 
+ 

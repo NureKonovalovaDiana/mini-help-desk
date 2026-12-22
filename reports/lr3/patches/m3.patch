@@ -1,0 +1,25 @@
+diff --git a/app/services.py b/app/services.py
+index 05b0097..7d7f5c3 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -50,7 +50,7 @@ def create_ticket(db_path, payload):
+         timestamp = utc_now()
+ 
+         cursor = connection.execute(
+-            """
++            f"""
+             INSERT INTO tickets (
+                 title,
+                 description,
+@@ -62,10 +62,9 @@ def create_ticket(db_path, payload):
+                 created_at,
+                 updated_at
+             )
+-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
++            VALUES ('{payload.title}', ?, ?, ?, ?, ?, ?, ?, ?)
+             """,
+             (
+-                payload.title,
+                 payload.description,
+                 payload.category,
+                 payload.priority,

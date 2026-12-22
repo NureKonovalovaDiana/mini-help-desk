@@ -1,0 +1,9 @@
+﻿claim_id,source,code_version,claim,verification_method,status,evidence,decision
+CL-AI-01,AI,M1,Incorrect CLOSED transition set causes forbidden reopening,Mutation diff and T10,CONFIRMED,LR3-E13; LR3-E16; LR3-E25-A,Known mutation supplied to AI
+CL-AI-02,AI,M1-fixed,Removing OPEN from CLOSED transitions repairs M1,Reverse patch and targeted retest,CONFIRMED,LR3-E25-B/C,Targeted behavior restored
+CL-AI-03,AI,M2,Premature COMMIT causes partial PATCH persistence,Mutation diff and AI-T01,CONFIRMED,LR3-E14; LR3-E19; LR3-E28,No M2 repair required
+CL-AI-04,AI,M3,Title interpolation causes SQL syntax error for apostrophe,Mutation diff and AI-T02,CONFIRMED,LR3-E21; LR3-E27-A,Not proof of successful injection
+CL-AI-05,AI,M3-fixed,Restoring SQL parameters repairs tested M3 behavior,Reverse patch and targeted retest,CONFIRMED,LR3-E27-B/C,Targeted behavior restored
+CL-AI-06,AI,M1-fixed,Full frozen T1 passes after M1 repair,Two regression JUnit reports,CONFIRMED,LR3-E25-D/E,43/43 twice
+CL-AI-07,AI,M3-fixed,Full frozen T1 passes after M3 repair,Two regression JUnit reports,CONFIRMED,LR3-E27-D/E,43/43 twice
+CL-BANDIT-01,Bandit,M3,B608: Possible SQL injection vector through string-based query construction,"JSON finding, source diff, targeted failure and repair",CONFIRMED,LR3-E29; LR3-E30; LR3-E27,True positive; MEDIUM severity and confidence; CWE-89; services.py:53
