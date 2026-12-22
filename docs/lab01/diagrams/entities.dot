@@ -1,0 +1,9 @@
+digraph ER {
+ graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.7]; node [shape=record,style=filled,fillcolor="#eef3f8",fontname="DejaVu Sans",fontsize=11]; edge [dir=none,fontname="DejaVu Sans",fontsize=10,labeldistance=2];
+ U [label="{User|id : INTEGER PK\lname : TEXT\l}"];
+ T [label="{Ticket|id : INTEGER PK\ltitle : TEXT\ldescription : TEXT\lcategory : TEXT NULL (reserved)\lpriority : TEXT\lstatus : TEXT\lrequester_id : INTEGER NULL (no FK)\lassignee_id : INTEGER FK NULL\lcreated_at : TEXT UTC\lupdated_at : TEXT UTC\l}"];
+ C [label="{Comment|id : INTEGER PK\lticket_id : INTEGER FK\lauthor_id : INTEGER FK\ltext : TEXT\lcreated_at : TEXT UTC\l}"];
+ U -> T [label="assignee",taillabel="0..1",headlabel="0..N"];
+ U -> C [label="author",taillabel="1",headlabel="0..N"];
+ T -> C [label="ticket",taillabel="1",headlabel="0..N"];
+}
