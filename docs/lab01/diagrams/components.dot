@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.5]; node [shape=box,style="rounded,filled",fillcolor="#eef3f8",fontname="DejaVu Sans",fontsize=12,margin=.18]; edge [fontname="DejaVu Sans",fontsize=10];
+ client [label="Client (external)",shape=plaintext,fillcolor=white];
+ subgraph cluster_app {label="Mini Help Desk — local application"; color="#94a3b8"; fontname="DejaVu Sans";
+ api [label="C1 — API\nFastAPI routes + Pydantic schemas\nExplicit input checks"];
+ svc [label="C2 — Service\nBusiness rules / use cases"];
+ db [label="C3 — Database\nSQLite access + local file\nOne connection per write transaction"];
+ api -> svc [label="validated input"]; svc -> api [label="logical result",constraint=false]; svc -> db [label="queries / transaction"]; db -> svc [label="records / failure",constraint=false]; }
+ client -> api [label="request"]; api -> client [label="response",constraint=false];
+ future [label="FR-08 extension point\nLR4 only — not implemented",style="rounded,dashed",fillcolor=white]; svc -> future [style=dashed,label="future only"];
+}
