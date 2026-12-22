@@ -1,9 +1,9 @@
 # LR3 --- Mini Help Desk: Testing, Debugging & Security
 
-**Accumulated protocol --- v1.4**\
+**Accumulated protocol --- v1.5**\
 **Дата:** 23.12.2026\
 **Дисципліна:** Штучний інтелект у програмній інженерії\
-**Поточний стан:** P6 COMPLETED --- APPROVED WITH LIMITATIONS; Control F PASSED. P7 block A APPROVED; block B prepared, approval pending.
+**Поточний стан:** P6 COMPLETED --- APPROVED WITH LIMITATIONS; Control F PASSED. P7 blocks A/B APPROVED; P7.5 COMPLETED --- VERIFIED; Control G PENDING; release NOT EXECUTED.
 
 ## 1. Призначення та джерела
 
@@ -502,11 +502,11 @@ P7 Final Integration: лише T1, справжні baseline fixes (якщо б�
 
   LR3-E32-A/B             Git verification / P6 archive                VERIFIED FOR BLOCK A
 
-  LR3-E33                 Final pytest                                 PENDING
+  LR3-E33                 Final pytest                                 VERIFIED
 
-  LR3-E34                 Final Ruff                                   PENDING
+  LR3-E34                 Final Ruff                                   VERIFIED
 
-  LR3-E35                 Final Git                                    PENDING
+  LR3-E35                 Final Git                                    VERIFIED ON CANDIDATE
 
   LR3-E36                 Final tag                                    PENDING
   ------------------------------------------------------------------------------------------------------------------
@@ -623,10 +623,11 @@ P7 Final Integration: лише T1, справжні baseline fixes (якщо б�
   P6.3--P6.4   COMPLETED WITH LIMITATIONS        Student approved
   P6.5         COMPLETED WITH LIMITATIONS        F PASSED (13/13)
   P7.1--P7.2  COMPLETED --- APPROVED             8/8 PASS
-  P7.3--P7.4  PREPARED --- REVIEW PENDING        G PENDING
-  P7.5--P7.7  PENDING                          G PENDING
+  P7.3--P7.4  COMPLETED --- APPROVED             G PENDING
+  P7.5        COMPLETED --- VERIFIED             15/15 PASS
+  P7.6--P7.7  PENDING                          G PENDING
 
-Наступна дія: погодити блок B, зберегти чотири файли, перевірити вміст доказів та виконати P7.5. Не змінювати frozen tests, Skill, dependencies або protected refs. Release лише після Control G.
+Наступна дія: зберегти актуалізовані документи та фінальний архів, погодити Control G. Не змінювати frozen tests, Skill, dependencies або protected refs. Release лише після Control G.
 
 ## Appendix --- Available primary evidence fingerprints
 
@@ -697,14 +698,26 @@ claims-register.csv SHA256: `79c629674dc207902b1949dd59620c83debbd8d912dd7de389d
 
 COMPLETED --- APPROVED (8/8), student approval recorded. Local report 23.12.2026 00:21:23. Integration commit `a10a20a8ba869e921132591e0d599a954ebc8ca1`; branch lr3/integration. Frozen T1 tree `a6f6caaf37e6c74ed2918c440e8aaaa251a7f4ad`; only two test files added. Eight protected refs unchanged; R0 app, Skill, lock, LR1/LR2 docs PASS per local report. 36 copied evidence files, 304644 bytes; SHA256 copy check PASS. Status ?? reports/. No merge/push/tag.
 
-REV-P7-01 ai-test-review.csv and REV-P7-02 mutation-matrix.csv: CLOSED --- RECOVERED from approved results; not original byte-identical documents. REV-P7-03 final T1 run PENDING; REV-P7-04 content review before publication PENDING. Filename check is not secret scanning. Evidence E35-A: p7-integration.txt, VERIFIED FROM LOG; no independent local execution.
+REV-P7-01 ai-test-review.csv and REV-P7-02 mutation-matrix.csv: CLOSED --- RECOVERED from approved results; not original byte-identical documents. REV-P7-03 final T1 run CLOSED --- VERIFIED; REV-P7-04 local evidence review CONFIRMED by student in candidate report; public disclosure review remains recommended. Filename check is not secret scanning. Evidence E35-A: p7-integration.txt, VERIFIED FROM LOG; no independent local execution.
 
 ### P7.3–P7.4 — Block B
 
-PREPARED --- STUDENT REVIEW PENDING. lab-03.md created; ai-log.md appended to original LR2 archive content; traceability.csv preserves eight historical rows and adds 20 AC-level CONTRACT-LR2 rows plus future FR-08. Existing LR1 files not changed. Exact current local docs not independently inspected: compare archive-based replacements before copying. AI log groups are not call counts; available records exceed recommended 8–15, exact total NOT VERIFIED without full history. No new tests/scans or Git operations. Final report uses pending markers; final evidence E33/E34/E35-final/E36 not yet obtained.
+COMPLETED --- APPROVED by student. lab-03.md created; ai-log.md appended to original LR2 archive content; traceability.csv preserves eight historical rows and adds 20 AC-level CONTRACT-LR2 rows plus future FR-08. Existing LR1 files not changed. Exact current local docs not independently inspected: compare archive-based replacements before copying. AI log groups are not call counts; available records exceed recommended 8–15, exact total NOT VERIFIED without full history. No new tests/scans or Git operations. Initial report used pending markers; E33/E34/E35 now obtained in P7.5; E36 pending.
 
 ### Handoff
 
-Review and save four files, check evidence contents, then prepare final commit and run P7.5. Control G and release remain PENDING.
+P7.5 completed; see update below. Control G and release remain PENDING.
 
 P7 integration log SHA256: `d33341bbf37cafd38edafde1c947e5aea2e33cff3b15b1690c39cdb3219bd306`.
+
+### P7.5 — Final Verification (23.12.2026 01:15:58)
+
+COMPLETED --- VERIFIED, 15/15 checklist PASS based on supplied evidence and local report. Candidate `5fc3493e42a66f203772553a783e5f221e65d2ac`, tree `c6509b3452fd72d7602bd09b65748f868b288f07`, frozen tests tree `a6f6caaf37e6c74ed2918c440e8aaaa251a7f4ad`. Exact 43 node IDs match original T1 collection, final collection, node list and XML. Pytest 43 passed, 0 failed/errors/skipped, 1 known Starlette warning, 5.69 s, exit 0. Ruff E4,E7,E9,F,I exit 0; pip check PASS; Python 3.11.1, pytest 9.2.0, Ruff 0.17.8. Local report confirms eight protected refs, R0, Skill, dependencies, LR1 docs, clean status. No mutation or repair commit integrated.
+
+REV-P7-05 missing traceability, 06 lab-03 whitespace, 07 patch whitespace, 08 raw draft whitespace, 09 raw draft SHA mismatch, 10 Git normalization, 11 stale index: CLOSED --- VERIFIED. Original draft restored; local `reports/lr3/.gitattributes` (`* -text`), renormalization and scoped Git diff check outside reports/lr3/. 36 manifest records, 35 immutable SHA256 matches (protocol intentionally updated), 38 working/index blobs match; committed blobs match per local report. No global Git configuration changes.
+
+Evidence archive: [lr3-final-verification-20261223-011436.zip](lr3-final-verification-20261223-011436.zip), SHA256 `5cd2abc838c4d2930d03ef66784ded5a873224e04ba1462b11a7d63f661ea8fd`; CRC PASS, 10 files. E33-A/B/C/D: final-collection.txt, final-node-ids.txt, final-pytest.txt, final-pytest.xml; E34: final-ruff.txt; E35-B/C/D/E/F: final-verification.txt, evidence-integrity.csv, evidence-index.csv, environment.txt, pip-check.txt. E35-A: p7-integration.txt. E36: PENDING. Local Git operations not independently executed by AI.
+
+### P7.6 — Minimal finalization / Control G
+
+READY FOR STUDENT REVIEW. Student requested minimal documentation update and no repeated experiments. v1.5 updates lab-03.md, ai-log.md and protocol.md; traceability and all code/tests remain unchanged. Save the final archive without modifying bytes. Before release verify documentation-only commit, identical code/tests/configuration/dependencies to tested candidate, clean status and student approval. Historical P7.5 results refer to candidate, not a later commit. Control G PENDING; main merge, push and lab03-verified tag NOT EXECUTED. Existing limitations remain; no new coverage, Bandit or mutation runs. Public archive includes local path and hostname metadata; review before publishing.
