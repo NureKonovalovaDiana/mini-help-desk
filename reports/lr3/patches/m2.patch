@@ -1,0 +1,22 @@
+diff --git a/app/services.py b/app/services.py
+index 05b0097..7528e01 100644
+--- a/app/services.py
++++ b/app/services.py
+@@ -124,6 +124,17 @@ def update_ticket(db_path, ticket_id, payload):
+ 
+         updates = payload.model_dump(exclude_unset=True)
+ 
++        if "priority" in updates:
++            connection.execute(
++                """
++                UPDATE tickets
++                SET priority = ?
++                WHERE id = ?
++                """,
++                (updates["priority"], ticket_id),
++            )
++            connection.commit()
++
+         if "assignee_id" in updates:
+             assignee_id = updates["assignee_id"]
+ 

@@ -1,9 +1,30 @@
-FR,User Story,Acceptance Criteria,API,Slice,Test Scenarios,Status,Implemented Tests
-FR-01,US-01,AC-01-01;AC-01-02;AC-01-03,POST /tickets,A,T01;T02;T13,Implemented,test_t01_create_ticket;test_t02_title_validation;test_t13_database_persistence
-FR-02,US-02,AC-02-01;AC-02-02;AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Implemented,test_t03_list_and_get_ticket
-FR-03,US-03,AC-03-01;AC-03-02,PATCH /tickets/{id},B,T07;T14,Implemented,test_t07_partial_update;test_t14_invalid_patch
-FR-04,US-04,AC-04-01;AC-04-02;AC-04-03,PATCH /tickets/{id},B,T08,Implemented,test_t08_assign_and_unassign
-FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Implemented,test_t09_allowed_status_transitions;test_t10_forbidden_status_transition
-FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Implemented,test_t11_create_and_list_comments;test_t12_missing_and_closed_ticket_comments
-FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Implemented,test_t04_filter_by_status;test_t05_filter_by_priority;test_t06_combined_filters
-FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A
+﻿FR,User Story,Acceptance Criteria,API,Slice,Test Scenarios,Status,Implemented Tests,Baseline,Verification,Evidence,Limitations
+FR-01,US-01,AC-01-01;AC-01-02;AC-01-03,POST /tickets,A,T01;T02;T13,Implemented,test_t01_create_ticket;test_t02_title_validation;test_t13_database_persistence,LR2 historical,Preserved,docs/lab-02.md,
+FR-02,US-02,AC-02-01;AC-02-02;AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Implemented,test_t03_list_and_get_ticket,LR2 historical,Preserved,docs/lab-02.md,
+FR-03,US-03,AC-03-01;AC-03-02,PATCH /tickets/{id},B,T07;T14,Implemented,test_t07_partial_update;test_t14_invalid_patch,LR2 historical,Preserved,docs/lab-02.md,
+FR-04,US-04,AC-04-01;AC-04-02;AC-04-03,PATCH /tickets/{id},B,T08,Implemented,test_t08_assign_and_unassign,LR2 historical,Preserved,docs/lab-02.md,
+FR-05,US-05,AC-05-01;AC-05-02;AC-05-03,PATCH /tickets/{id}/status,B,T09;T10,Implemented,test_t09_allowed_status_transitions;test_t10_forbidden_status_transition,LR2 historical,Preserved,docs/lab-02.md,
+FR-06,US-06,AC-06-01;AC-06-02;AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T12,Implemented,test_t11_create_and_list_comments;test_t12_missing_and_closed_ticket_comments,LR2 historical,Preserved,docs/lab-02.md,
+FR-07,US-07,AC-07-01;AC-07-02;AC-07-03,GET /tickets,D,T04;T05;T06,Implemented,test_t04_filter_by_status;test_t05_filter_by_priority;test_t06_combined_filters,LR2 historical,Preserved,docs/lab-02.md,
+FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A,LR2 historical,Preserved,docs/lab-02.md,
+FR-01,US-01,AC-01-01,POST /tickets,A,T01;AI-T02,Implemented,test_t01_create_ticket;test_ai_t02_unique_ids_and_exact_titles,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-01,US-01,AC-01-02,POST /tickets,A,T01,Implemented,test_t01_create_ticket,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-01,US-01,AC-01-03,POST /tickets,A,T02;ST-T01;ST-T02;ST-T03,Implemented,test_t02_title_validation;test_st_t01_nonexistent_requester;test_st_t02_missing_required_field;test_st_t03_invalid_and_forbidden_fields,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-02,US-02,AC-02-01,GET /tickets;GET /tickets/{id},A,T03,Implemented,test_t03_list_and_get_ticket,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-02,US-02,AC-02-02,GET /tickets;GET /tickets/{id},A,T03;T13;AI-T02,Implemented,test_t03_list_and_get_ticket;test_t13_database_persistence;test_ai_t02_unique_ids_and_exact_titles,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-02,US-02,AC-02-03,GET /tickets;GET /tickets/{id},A,T03,Implemented,test_t03_list_and_get_ticket,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-03,US-03,AC-03-01,PATCH /tickets/{id},B,T07;AI-T08,Implemented,test_t07_partial_update;test_ai_t08_successful_multi_field_patch,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Core AC covered; updated_at refresh not independently proven
+FR-03,US-03,AC-03-02,PATCH /tickets/{id},B,T07;T14;AI-T01,Implemented,test_t07_partial_update;test_t14_invalid_patch;test_ai_t01_patch_atomicity_invalid_assignee,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-04,US-04,AC-04-01,PATCH /tickets/{id},B,T08,Implemented,test_t08_assign_and_unassign,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-04,US-04,AC-04-02,PATCH /tickets/{id},B,T08,Implemented,test_t08_assign_and_unassign,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-04,US-04,AC-04-03,PATCH /tickets/{id},B,T08;AI-T01,Implemented,test_t08_assign_and_unassign;test_ai_t01_patch_atomicity_invalid_assignee,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-05,US-05,AC-05-01,PATCH /tickets/{id}/status,B,T09,Implemented,test_t09_allowed_status_transitions,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-05,US-05,AC-05-02,PATCH /tickets/{id}/status,B,T10;AI-T03;AI-T04;AI-T05,Implemented,test_t10_forbidden_status_transition;test_ai_t03_forbidden_open_to_closed;test_ai_t04_forbidden_in_progress_to_open;test_ai_t05_forbidden_closed_to_in_progress,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,SPEC-LR1 conflict: OPEN to CLOSED
+FR-05,US-05,AC-05-03,PATCH /tickets/{id}/status,B,T09;AI-T06;AI-T07,Implemented,test_t09_allowed_status_transitions;test_ai_t06_idempotent_open_to_open;test_ai_t07_idempotent_in_progress_to_in_progress,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-06,US-06,AC-06-01,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11;T13,Implemented,test_t11_create_and_list_comments;test_t13_database_persistence,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-06,US-06,AC-06-02,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T11,Implemented,test_t11_create_and_list_comments,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-06,US-06,AC-06-03,POST /tickets/{id}/comments;GET /tickets/{id}/comments,C,T12,Implemented,test_t12_missing_and_closed_ticket_comments,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-07,US-07,AC-07-01,GET /tickets,D,T04;T06,Implemented,test_t04_filter_by_status;test_t06_combined_filters,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-07,US-07,AC-07-02,GET /tickets,D,T05;T06,Implemented,test_t05_filter_by_priority;test_t06_combined_filters,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-07,US-07,AC-07-03,GET /tickets,D,T06,Implemented,test_t06_combined_filters,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
+FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A,CONTRACT-LR2,FUTURE — LR4,,Not tested
