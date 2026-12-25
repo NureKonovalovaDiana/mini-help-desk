@@ -12,6 +12,7 @@ from app.schemas import (
     TicketUpdate,
     UserResponse,
 )
+from app.triage_service import TriageResult
 
 router = APIRouter()
 
@@ -199,3 +200,34 @@ def list_comments(
             status_code=404,
             detail=str(error),
         ) from error
+
+
+@router.post(
+    "/tickets/{ticket_id}/triage",
+    response_model=TriageResult,
+    responses={
+        404: {"description": "Ticket not found"},
+    },
+)
+def triage_ticket(
+    ticket_id: int,
+    request: Request,
+):
+    try:
+        ticket = services.get_ticket(
+            request.app.state.db_path,
+            ticket_id,
+        )
+    except services.TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+
+    service = request.app.state.triage_service
+
+    return service.triage(
+        ticket_id=ticket_id,
+        title=ticket["title"],
+        description=ticket["description"],
+    )

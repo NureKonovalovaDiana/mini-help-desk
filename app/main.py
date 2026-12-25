@@ -4,6 +4,7 @@ from fastapi import FastAPI
 
 from app.database import DEFAULT_DB_PATH, init_db
 from app.routes import router
+from app.triage_service import TriageService
 
 
 def create_app(db_path=DEFAULT_DB_PATH):
@@ -20,6 +21,7 @@ def create_app(db_path=DEFAULT_DB_PATH):
     )
 
     application.state.db_path = db_path
+    application.state.triage_service = TriageService()
 
     @application.get("/health")
     def health():
