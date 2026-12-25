@@ -1,0 +1,26 @@
+{
+  "disabled": {
+    "total": 20,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 0.9,
+    "joint_accuracy": 0.9,
+    "hit_at_2": 1.0,
+    "valid_response_rate": null,
+    "fallback_rate": 1.0,
+    "provider_calls": 0,
+    "median_latency_ms": 0.0075,
+    "max_latency_ms": 0.03
+  },
+  "mock": {
+    "total": 20,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 0.9,
+    "joint_accuracy": 0.9,
+    "hit_at_2": 1.0,
+    "valid_response_rate": 1.0,
+    "fallback_rate": 0.0,
+    "provider_calls": 20,
+    "median_latency_ms": 0.0555,
+    "max_latency_ms": 0.109
+  }
+}
