@@ -95,37 +95,35 @@ A, B та C.
 - Реалізовано FR-01–FR-07.
 - FR-08 залишено для наступних лабораторних робіт.
 
-
-
 ## ЛР3 — Testing, Debugging & Security
 
 Період: 22–23.12.2026. ChatGPT Web, GPT-6.2, chat-only; thinking effort NOT VERIFIED. Агентних задач: 0. Роботу виконано: студентка застосовувала команди, патчі, запускала перевірки та погоджувала результати; AI пропонував рішення й аналізував докази.
 
-| ID (група взаємодій) | Завдання | Рішення та доказ |
-|---|---|---|
-| AI-LR3-01 | P0: план, контракт | Варіант B: CONTRACT-LR2 як oracle, SPEC-LR1 як нормативна специфікація; ISS-LR3-001 |
-| AI-LR3-02 | P1: baseline, coverage, Bandit, прогалини | Локальні перевірки E01–E06; Control A |
-| AI-LR3-03 | P2: промпт і окрема генерація 8 тестів | Первинний TXT та відновлений код E07; рішення нижче |
-| AI-LR3-04 | P2: review, студентські сценарії, freeze | ST-T01 — студентський з методичною допомогою; ST-T02–04 — AI-assisted (13 випадків); E08–E12; Control B |
-| AI-LR3-05 | P3: мутації, контрольна утиліта, перевірка | Три незалежні копії; E13–E15; Control C |
-| AI-LR3-06 | P4: процедура, діагностика перевірки шляхів, аналіз запусків | 6 валідних запусків E16–E22; Control D |
-| AI-LR3-07 | P5: гіпотези, Skill v1, M1 | Власна гіпотеза перед AI; Slice B, ручне підключення Skill та references/slices.md; лише app/services.py; T10 незмінний; E23–E25 |
-| AI-LR3-08 | P5: M2 та M3 | M2 пояснено без repair; M3 повернення параметризації; E26–E28; Control E |
-| AI-LR3-09 | P6: Bandit, manual review, claims | B608 підтверджено; 7 AI claims та 1 Bandit claim підтверджено; E29–E32; Control F |
-| AI-LR3-10 | P7: план, інтеграція, відновлення CSV, review, документація | T1 cherry-pick; 36 доказів; p7-integration.txt; блоки A та B погоджено |
+| ID (група взаємодій) | Завдання                                                     | Рішення та доказ                                                                                                                 |
+| -------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| AI-LR3-01            | P0: план, контракт                                           | Варіант B: CONTRACT-LR2 як oracle, SPEC-LR1 як нормативна специфікація; ISS-LR3-001                                              |
+| AI-LR3-02            | P1: baseline, coverage, Bandit, прогалини                    | Локальні перевірки E01–E06; Control A                                                                                            |
+| AI-LR3-03            | P2: промпт і окрема генерація 8 тестів                       | Первинний TXT та відновлений код E07; рішення нижче                                                                              |
+| AI-LR3-04            | P2: review, студентські сценарії, freeze                     | ST-T01 — студентський з методичною допомогою; ST-T02–04 — AI-assisted (13 випадків); E08–E12; Control B                          |
+| AI-LR3-05            | P3: мутації, контрольна утиліта, перевірка                   | Три незалежні копії; E13–E15; Control C                                                                                          |
+| AI-LR3-06            | P4: процедура, діагностика перевірки шляхів, аналіз запусків | 6 валідних запусків E16–E22; Control D                                                                                           |
+| AI-LR3-07            | P5: гіпотези, Skill v1, M1                                   | Власна гіпотеза перед AI; Slice B, ручне підключення Skill та references/slices.md; лише app/services.py; T10 незмінний; E23–E25 |
+| AI-LR3-08            | P5: M2 та M3                                                 | M2 пояснено без repair; M3 повернення параметризації; E26–E28; Control E                                                         |
+| AI-LR3-09            | P6: Bandit, manual review, claims                            | B608 підтверджено; 7 AI claims та 1 Bandit claim підтверджено; E29–E32; Control F                                                |
+| AI-LR3-10            | P7: план, інтеграція, відновлення CSV, review, документація  | T1 cherry-pick; 36 доказів; p7-integration.txt; блоки A та B погоджено                                                           |
 
 ### Рішення щодо AI-тестів
 
-| ID | Тест | Рішення | Причина |
-|---|---|---|---|
-| AI-T01 | test_ai_t01_patch_atomicity_invalid_assignee | ACCEPTED | Extends T07/T08/T14 with mixed valid priority and invalid assignee |
-| AI-T02 | test_ai_t02_unique_ids_and_exact_titles | ACCEPTED | Extends T01/T03 with apostrophe and uniqueness |
-| AI-T03 | test_ai_t03_forbidden_open_to_closed | ACCEPTED | New OPEN to CLOSED pair; conflicts with SPEC-LR1 |
-| AI-T04 | test_ai_t04_forbidden_in_progress_to_open | ACCEPTED | New IN_PROGRESS to OPEN pair |
-| AI-T05 | test_ai_t05_forbidden_closed_to_in_progress | ACCEPTED | New CLOSED to IN_PROGRESS pair |
-| AI-T06 | test_ai_t06_idempotent_open_to_open | ACCEPTED | Extends T09 with OPEN to OPEN |
-| AI-T07 | test_ai_t07_idempotent_in_progress_to_in_progress | ACCEPTED | Extends T09 with IN_PROGRESS to IN_PROGRESS |
-| AI-T08 | test_ai_t08_successful_multi_field_patch | ACCEPTED WITH LIMITATION | Extends T07; updated_at refresh not independently proven (REV-P2-02) |
+| ID     | Тест                                              | Рішення                  | Причина                                                              |
+| ------ | ------------------------------------------------- | ------------------------ | -------------------------------------------------------------------- |
+| AI-T01 | test_ai_t01_patch_atomicity_invalid_assignee      | ACCEPTED                 | Extends T07/T08/T14 with mixed valid priority and invalid assignee   |
+| AI-T02 | test_ai_t02_unique_ids_and_exact_titles           | ACCEPTED                 | Extends T01/T03 with apostrophe and uniqueness                       |
+| AI-T03 | test_ai_t03_forbidden_open_to_closed              | ACCEPTED                 | New OPEN to CLOSED pair; conflicts with SPEC-LR1                     |
+| AI-T04 | test_ai_t04_forbidden_in_progress_to_open         | ACCEPTED                 | New IN_PROGRESS to OPEN pair                                         |
+| AI-T05 | test_ai_t05_forbidden_closed_to_in_progress       | ACCEPTED                 | New CLOSED to IN_PROGRESS pair                                       |
+| AI-T06 | test_ai_t06_idempotent_open_to_open               | ACCEPTED                 | Extends T09 with OPEN to OPEN                                        |
+| AI-T07 | test_ai_t07_idempotent_in_progress_to_in_progress | ACCEPTED                 | Extends T09 with IN_PROGRESS to IN_PROGRESS                          |
+| AI-T08 | test_ai_t08_successful_multi_field_patch          | ACCEPTED WITH LIMITATION | Extends T07; updated_at refresh not independently proven (REV-P2-02) |
 
 Усі 8 прийнято без змістовних правок; AI-T08 має обмеження: оновлення updated_at не доведено окремо. Повний реєстр: [ai-test-review.csv](../reports/lr3/ai-test-review.csv). Первинний TXT неповний щодо коду; оригінальний код надано окремо студенткою, точну відповідність первинній відповіді незалежно не встановлено. T1: 21 inherited, 8 AI-accepted, 1 student-authored, 13 AI-assisted implementation. Додаткова допомога може впливати на оцінку ліміту AI-пакета.
 
@@ -136,3 +134,46 @@ ID вище — групи робіт, не кількість звернень.
 ### AI-LR3-11 — P7.5 та скорочена фіналізація
 
 Група взаємодій, не один AI-виклик. AI запропонував діагностику SHA256, локальні Git-атрибути, повторну індексацію та scoped diff check; студентка виконала команди. Початковий сценарій не врахував нормалізацію CRLF та повторну індексацію; виправлено без зміни первинних доказів. 35/35 SHA256, 38/38 blobs; REV-P7-05–11 CLOSED. AI перевірив наданий архів: CRC, CSV, XML та склад T1. Кандидат `5fc3493e42a66f203772553a783e5f221e65d2ac`: 43 PASS, 0 FAIL/ERROR/SKIP, 1 відоме попередження, 5,69 с; Ruff та pip check PASS. [E33–E35](../reports/lr3/lr3-final-verification-20261223-011436.zip). AI підготував актуалізацію трьох документів; локальний коміт, Control G та публікація ще не підтверджені. Нових агентних задач, змін коду, тестів, Skill або залежностей немає. Точний загальний бюджет AI NOT VERIFIED; рекомендований бюджет перевищено.
+
+## ЛР4 — AI-assisted ticket triage and evaluation
+
+Інструмент: ChatGPT, GPT-6.2.
+Режим роботи: chat-only.
+Агентні задачі ChatGPT: 0.
+
+AI використовувався для аналізу методичних вказівок, формування плану, підготовки програмного коду, розробки автоматизованих тестів, аналізу результатів та оформлення документації.
+
+| ID        | Завдання                                         | Рішення та результат перевірки                                                        |
+| --------- | ------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| AI-LR4-01 | Аналіз методичних вказівок та FR-08              | Сформовано план реалізації та доповнено API-контракт                                  |
+| AI-LR4-02 | Розробка RuleBasedClassifier та карток категорій | Прийнято після перевірки чотирьох development-сценаріїв                               |
+| AI-LR4-03 | Формування промпту та валідація відповідей       | Реалізовано сувору перевірку Suggestion                                               |
+| AI-LR4-04 | Реалізація MockLLM та fallback                   | Перевірено коректні відповіді, помилки формату, timeout та unavailable                |
+| AI-LR4-05 | Інтеграція REST API                              | Підтверджено відповіді HTTP 200 та 404                                                |
+| AI-LR4-06 | Розробка автоматизованих тестів                  | Перевірено валідацію, API та незмінність даних                                        |
+| AI-LR4-07 | Аналіз prompt injection                          | Виконано п'ять контрольних сценаріїв із mock-провайдером                              |
+| AI-LR4-08 | Реалізація агентного алгоритму                   | Підтверджено обмеження двох викликів провайдера та однієї картки                      |
+| AI-LR4-09 | Оцінювання якості класифікації                   | Category accuracy — 100%, priority accuracy — 90%, joint accuracy — 90%, Hit@2 — 100% |
+| AI-LR4-10 | Налаштування режимів запуску                     | Підтверджено режими disabled, mock та agent; 94 тести пройдено                        |
+| AI-LR4-11 | Удосконалення Skill tracker-slice                | Створено версію v2 та підтверджено розпізнавання Slice E                              |
+| AI-LR4-12 | Оновлення документації                           | Доповнено матрицю трасування та звіт лабораторної роботи                              |
+
+### Контроль та критичний аналіз результатів AI
+
+Запропонований AI код застосовувався студенткою вручну в локальному середовищі. Рішення перевірялися автоматизованими тестами, статичним аналізом та експериментальними запусками.
+
+Структурно коректна відповідь провайдера не гарантує семантичної правильності рекомендації. Тому збережено обов'язкову ознаку needs_review=true.
+
+За результатами оцінювання виявлено дві помилки визначення пріоритету: TRI-05 та TRI-16. Початкові результати збережено без коригування правил за тестовими даними.
+
+Запропонований під час перевірки Skill v2 додатковий тест не реалізовано, оскільки відповідний сценарій уже покрито наявними тестами.
+
+### Обмеження
+
+Експерименти виконано офлайн із використанням детермінованого класифікатора та mock-провайдерів. Отримані метрики не характеризують якість реальної мовної моделі.
+
+Автоматичну активацію Agent Skill не перевіряли.
+
+Наведені 12 записів є групами змістовних взаємодій, а не точною кількістю звернень до AI. Точну кількість звернень не встановлено; відповідність рекомендованому бюджету AI-взаємодій не підтверджено.
+
+Докази виконання наведено в docs/lab-04.md, reports/lr4/ та історії Git.

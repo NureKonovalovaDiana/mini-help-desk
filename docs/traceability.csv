@@ -28,3 +28,11 @@ FR-07,US-07,AC-07-01,GET /tickets,D,T04;T06,Implemented,test_t04_filter_by_statu
 FR-07,US-07,AC-07-02,GET /tickets,D,T05;T06,Implemented,test_t05_filter_by_priority;test_t06_combined_filters,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
 FR-07,US-07,AC-07-03,GET /tickets,D,T06,Implemented,test_t06_combined_filters,CONTRACT-LR2,PASS on R0/T1; final pending,reports/lr3/logs/t1-run.txt,Selected cases; not exhaustive
 FR-08,US-08,TBD,TBD,Future,TBD,Deferred,N/A,CONTRACT-LR2,FUTURE — LR4,,Not tested
+FR-08,US-08,AC-08-01,POST /tickets/{id}/triage,E,LR4-T01,Implemented,test_triage_api_success,CONTRACT-LR4,PASS,tests/test_triage_api.py,Offline mock
+FR-08,US-08,AC-08-02,POST /tickets/{id}/triage,E,LR4-T02,Implemented,test_triage_api_not_found,CONTRACT-LR4,PASS,tests/test_triage_api.py,
+FR-08,US-08,AC-08-03,POST /tickets/{id}/triage,E,LR4-T03,Implemented,test_triage_valid_response;test_triage_invalid_output,CONTRACT-LR4,PASS,tests/test_triage.py,Structural validation
+FR-08,US-08,AC-08-04,POST /tickets/{id}/triage,E,LR4-T04,Implemented,test_triage_provider_failure;test_triage_invalid_output;test_triage_disabled,CONTRACT-LR4,PASS,tests/test_triage.py,Simulated provider failures
+FR-08,US-08,AC-08-05,POST /tickets/{id}/triage,E,LR4-T05,Implemented,test_triage_api_does_not_modify_data;test_prompt_injection;test_triage_valid_but_incorrect_labels;test_agent_api_does_not_modify_data,CONTRACT-LR4,PASS,docs/lab-04.md,Human review required
+FR-08,US-08,AC-08-06,POST /tickets/{id}/triage,E,LR4-T06,Implemented,test_triage_retrieved_cards_in_prompt,CONTRACT-LR4,PASS,reports/lr4/metrics.json,Hit@2 evaluated on supplied dataset
+FR-08,US-08,AC-08-07,POST /tickets/{id}/triage,E,LR4-T07,Implemented,test_agent_direct_finish;test_agent_lookup_and_finish;test_agent_invalid_action;test_agent_provider_failure;test_agent_state_reset,CONTRACT-LR4,PASS,reports/lr4/agent-comparison.jsonl,Bounded mock agent
+FR-08,US-08,AC-08-08,POST /tickets/{id}/triage,E,LR4-T08,Implemented,test_triage_modes;test_invalid_triage_mode;test_triage_api_disabled;test_agent_disabled,CONTRACT-LR4,PASS,tests/test_triage_modes.py,No external LLM required
